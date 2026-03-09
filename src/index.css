@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+@theme {
+  --font-sans: "Quicksand", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fredoka", sans-serif;
+  
+  --color-primary: #FF6B6B;
+  --color-secondary: #4ECDC4;
+  --color-accent: #FFE66D;
+  --color-info: #45B7D1;
+  --color-success: #96CEB4;
+
+  --grid-template-columns-18: repeat(18, minmax(0, 1fr));
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 overflow-x-hidden;
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+.glass {
+  @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+}
+
+.btn-primary {
+  @apply px-6 py-3 bg-primary text-white rounded-full font-bold shadow-lg hover:scale-105 transition-transform active:scale-95;
+}
+
+.btn-secondary {
+  @apply px-6 py-3 bg-secondary text-white rounded-full font-bold shadow-lg hover:scale-105 transition-transform active:scale-95;
+}
+
+.level-card {
+  @apply relative overflow-hidden rounded-3xl p-6 transition-all duration-300 cursor-pointer;
+}
+
+.level-card.locked {
+  @apply grayscale opacity-60 cursor-not-allowed;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
